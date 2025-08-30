@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KMovils</title>
+  <meta name="description" content="Tienda en línea de teléfonos. Catálogo, ofertas, carrito de compras y contacto. Diseño moderno y elegante en blanco." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              300: '#cbd5e1',
+              400: '#94a3b8',
+              500: '#64748b',
+              600: '#475569',
+              700: '#334155',
+              800: '#1f2937',
+              900: '#0f172a',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 25px -10px rgba(0,0,0,.15)'
+          },
+          borderRadius: {
+            '2xl': '1.25rem'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Ocultar el scroll cuando el drawer esté abierto */
+    html.drawer-open, body.drawer-open { overflow: hidden; }
+  </style>
+</head>
+<body class="bg-white text-brand-800 selection:bg-brand-900 selection:text-white">
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-brand-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-semibold tracking-tight">
+        <!-- Simple phone logo -->
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="text-brand-900"><path d="M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M9 18h6"/></svg>
+        <span class="text-xl"> KMovils</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#ofertas" class="hover:text-black">Ofertas</a>
+        <a href="#catalogo" class="hover:text-black">Catálogo</a>
+        <a href="#promos" class="hover:text-black">Promociones</a>
+        <a href="#historia" class="hover:text-black">Nuestra historia</a>
+        <a href="#contacto" class="hover:text-black">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="open-search" class="md:hidden p-2 rounded-xl hover:bg-brand-100" aria-label="Abrir búsqueda">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" class=""><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button id="cartButton" class="relative p-2 rounded-xl hover:bg-brand-100" aria-label="Abrir carrito">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h3l2.68 12.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span id="cartCount" class="absolute -top-1 -right-1 text-[10px] px-1.5 py-0.5 rounded-full bg-black text-white">0</span>
+        </button>
+        <button id="openMenu" class="md:hidden p-2 rounded-xl hover:bg-brand-100" aria-label="Abrir menú">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="md:hidden hidden border-t border-brand-200">
+      <div class="px-4 py-3 space-y-2 text-sm">
+        <a href="#ofertas" class="block">Ofertas</a>
+        <a href="#catalogo" class="block">Catálogo</a>
+        <a href="#promos" class="block">Promociones</a>
+        <a href="#historia" class="block">Nuestra historia</a>
+        <a href="#contacto" class="block">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero con carrusel -->
+  <section class="relative">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <span class="inline-block text-xs font-medium tracking-wider uppercase text-brand-500">Tecnología al mejor precio</span>
+          <h1 class="mt-2 text-4xl sm:text-5xl font-semibold text-black leading-tight">Encuentra tu <span class="underline decoration-brand-300">smartphone</span> ideal</h1>
+          <p class="mt-4 text-brand-600">Compra segura, envíos rápidos y garantía local. Carrito de compras, promociones y soporte profesional.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#catalogo" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-black text-white shadow-soft">
+              Ver catálogo
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#ofertas" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl border border-brand-300">
+              Ofertas de hoy
+            </a>
+          </div>
+        </div>
+        <div>
+          <!-- Carrusel -->
+          <div class="relative overflow-hidden rounded-2xl shadow-soft" id="carousel">
+            <div class="flex transition-transform duration-500" id="carouselTrack">
+              <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1600&auto=format&fit=crop" alt="Teléfono premium" class="w-full h-72 object-cover flex-shrink-0">
+              <img src="https://i.postimg.cc/jSVqWT94/Conjunto-de-accesorios-en-fondo-azul.jpg" alt="Teléfono en mano" class="w-full h-72 object-cover flex-shrink-0">
+              <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1600&auto=format&fit=crop" alt="Accesorios" class="w-full h-72 object-cover flex-shrink-0">
+            </div>
+            <button id="prev" class="absolute left-3 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur p-2 rounded-full shadow">‹</button>
+            <button id="next" class="absolute right-3 top-1/2 -translate-y-1/2 bg-white/80 backdrop-blur p-2 rounded-full shadow">›</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de búsqueda y filtros -->
+  <section class="border-y border-brand-200" id="ofertas">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      <div class="flex items-center gap-2 text-sm">
+        <span class="px-2 py-1 rounded-full bg-black text-white">-15% Semana Tech</span>
+        <span class="px-2 py-1 rounded-full bg-brand-100">Envío gratis desde Q499</span>
+      </div>
+      <div class="flex gap-2 w-full md:w-auto">
+        <input id="searchInput" type="search" placeholder="Buscar modelos..." class="w-full md:w-72 px-4 py-2 rounded-2xl border border-brand-300 focus:outline-none focus:ring-2 focus:ring-black" />
+        <select id="brandFilter" class="px-4 py-2 rounded-2xl border border-brand-300 focus:outline-none">
+          <option value="">Todas las marcas</option>
+          <option>Apple</option>
+          <option>Samsung</option>
+          <option>Xiaomi</option>
+          <option>Motorola</option>
+          <option>Huawei</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section id="catalogo" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-2xl font-semibold text-black">Catálogo destacado</h2>
+    <p class="text-sm text-brand-600 mb-6">Modelos nuevos y reacondicionados con garantía.</p>
+
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+  </section>
+
+  <!-- Promociones -->
+  <section id="promos" class="bg-brand-50 border-y border-brand-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white shadow-soft">
+          <h3 class="font-semibold text-black">Combo Protector</h3>
+          <p class="text-sm text-brand-600 mt-2">Funda + vidrio templado al <span class="font-semibold">50% OFF</span> comprando con tu teléfono.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-soft">
+          <h3 class="font-semibold text-black">Plan de pagos</h3>
+          <p class="text-sm text-brand-600 mt-2">Hasta 12 cuotas con tarjeta. Sin interés en bancos seleccionados.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-white shadow-soft">
+          <h3 class="font-semibold text-black">Programa de canje</h3>
+          <p class="text-sm text-brand-600 mt-2">Trae tu usado y obtené crédito para tu nuevo smartphone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nuestra historia -->
+  <section id="historia" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid lg:grid-cols-2 gap-8 items-center">
+      <div class="order-2 lg:order-1">
+        <h2 class="text-2xl font-semibold text-black">Nuestra historia</h2>
+        <p class="mt-3 text-brand-700 leading-relaxed">Nacimos con la misión de acercar la mejor tecnología a precios justos. Somos un equipo apasionado por los smartphones que cree en la atención honesta y en la postventa real. Desde 2021 ayudamos a miles de clientes a elegir su dispositivo ideal.</p>
+        <ul class="mt-4 space-y-2 text-brand-700">
+          <li class="flex items-center gap-2"><span class="inline-block w-2 h-2 rounded-full bg-black"></span> Garantía oficial y servicio técnico</li>
+          <li class="flex items-center gap-2"><span class="inline-block w-2 h-2 rounded-full bg-black"></span> Envíos a todo el país</li>
+          <li class="flex items-center gap-2"><span class="inline-block w-2 h-2 rounded-full bg-black"></span> Atención por WhatsApp</li>
+        </ul>
+      </div>
+      <div class="order-1 lg:order-2">
+        <img class="rounded-2xl shadow-soft w-full h-72 object-cover" src="https://i.ibb.co/5gzJqm3F/Whats-App-Image-2025-08-29-at-6-39-46-PM.jpg" alt="Tienda moderna"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="bg-brand-50 border-t border-brand-200">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid lg:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-2xl font-semibold text-black">Contacto</h2>
+          <p class="mt-2 text-brand-700">¿Consultas, stock o soporte? Escribinos.</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-4">
+            <a href="https://wa.me/50200000000" target="_blank" class="flex items-center gap-3 p-4 rounded-2xl bg-white shadow-soft border border-brand-200">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21.5 12a9.5 9.5 0 1 1-3.23-7.07A9.5 9.5 0 0 1 21.5 12Z"/><path d="m5 19-1 4 4-1"/><path d="M8 11c1 2 3 4 5 5 1 .5 2 0 3-1"/></svg>
+              <div>
+                <p class="text-sm font-medium">WhatsApp</p>
+                <p class="text-xs text-brand-600">+502 0000-0000</p>
+              </div>
+            </a>
+            <a href="mailto:hola@phonex.gt" class="flex items-center gap-3 p-4 rounded-2xl bg-white shadow-soft border border-brand-200">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
+              <div>
+                <p class="text-sm font-medium">Correo</p>
+                <p class="text-xs text-brand-600">KMovils@gmail.com</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <form class="bg-white p-6 rounded-2xl shadow-soft border border-brand-200">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="text-sm">Nombre</label>
+              <input type="text" class="mt-1 w-full px-4 py-2 rounded-2xl border border-brand-300 focus:outline-none focus:ring-2 focus:ring-black" placeholder="Tu nombre"/>
+            </div>
+            <div>
+              <label class="text-sm">Email</label>
+              <input type="email" class="mt-1 w-full px-4 py-2 rounded-2xl border border-brand-300 focus:outline-none focus:ring-2 focus:ring-black" placeholder="tu@email.com"/>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-sm">Mensaje</label>
+              <textarea class="mt-1 w-full px-4 py-2 rounded-2xl border border-brand-300 focus:outline-none focus:ring-2 focus:ring-black" rows="4" placeholder="¿Cómo podemos ayudarte?"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" class="w-full px-5 py-3 rounded-2xl bg-black text-white">Enviar</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="border-t border-brand-200">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 text-sm text-brand-600 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p>© <span id="year"></span> KMovils. Todos los derechos reservados.</p>
+    <div class="flex items-center gap-4">
+      <a href="#" class="hover:text-black">Términos</a>
+      <a href="#" class="hover:text-black">Privacidad</a>
+      
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/kmovils/?utm_source=qr&igsh=MWJldHMwbXpyMGt0aA%3D%3D#" target="_blank" aria-label="Instagram" class="hover:text-black">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <circle cx="17.5" cy="6.5" r="1.5"></circle>
+        </svg>
+      </a>
+
+      <!-- TikTok -->
+      <a href="https://www.tiktok.com/@kmovil2?_t=ZM-8zGCliV7OB3&_r=1" target="_blank" aria-label="TikTok" class="hover:text-black">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 48 48" fill="currentColor">
+          <path d="M41,16.3c-2.2-0.2-4.3-0.9-6.1-2.1c-1.3-0.9-2.4-2.1-3.1-3.5c-0.5-1-0.8-2-0.9-3.1H25v27.7
+            c0,2-0.8,3.9-2.2,5.3c-1.4,1.4-3.3,2.2-5.3,2.2c-2,0-3.9-0.8-5.3-2.2C10.8,39.9,10,38,10,36c0-2,0.8-3.9,2.2-5.3
+            c1.4-1.4,3.3-2.2,5.3-2.2c0.6,0,1.3,0.1,1.9,0.2V24c-0.6-0.1-1.2-0.1-1.9-0.1c-3.1,0-6.1,1.2-8.3,3.4C7,29.5,5.8,32.5,5.8,35.6
+            c0,3.1,1.2,6.1,3.4,8.3c2.2,2.2,5.2,3.4,8.3,3.4c3.1,0,6.1-1.2,8.3-3.4c2.2-2.2,3.4-5.2,3.4-8.3V20.7c1.9,1.4,4.1,2.3,6.5,2.6
+            c1,0.1,2.1,0.2,3.1,0.1v-7C42.3,16.4,41.7,16.3,41,16.3z"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+  <!-- Drawer Carrito -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/40" id="backdrop"></div>
+    <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl p-6 flex flex-col">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-semibold">Carrito</h3>
+        <button id="closeCart" class="p-2 rounded-xl hover:bg-brand-100" aria-label="Cerrar carrito">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cartItems" class="mt-4 flex-1 overflow-auto divide-y divide-brand-100"></div>
+
+      <div class="pt-4 border-t border-brand-200">
+        <div class="flex items-center justify-between text-sm">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="font-medium">Q0.00</span>
+        </div>
+        <button id="checkoutBtn" class="mt-4 w-full px-5 py-3 rounded-2xl bg-black text-white">Finalizar compra</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    // Datos de productos de ejemplo
+    const PRODUCTS = [
+      { id: 'iph14', name: 'iPhone 14 128GB', brand: 'Apple', price: 6499, oldPrice: 6999, image: 'https://i.postimg.cc/yNVfnJt6/iphone-14.jpg' },
+      { id: 'sgs23', name: 'Samsung Galaxy S23', brand: 'Samsung', price: 4599, oldPrice: 4999, image: 'https://i.postimg.cc/ryWPVL1k/s23.jpg' },
+      { id: 'mi13', name: 'Xiaomi 13 Pro', brand: 'Xiaomi', price: 3899, oldPrice: 4299, image: 'https://i.postimg.cc/fyjCxDCS/xiamy.jpg' },
+      { id: 'motoe', name: 'Motorola Edge', brand: 'Motorola', price: 2499, oldPrice: 2799, image: 'https://i.postimg.cc/DywLCryM/motorola-edge.jpg' },
+      { id: 'hua', name: 'Huawei P50', brand: 'Huawei', price: 3299, oldPrice: 3599, image: 'https://i.postimg.cc/J02nYBPf/p50.jpg' },
+      { id: 'iph13', name: 'iPhone 13 128GB', brand: 'Apple', price: 5299, oldPrice: 5699, image: 'https://i.postimg.cc/D0vZp53k/13.jpg' },
+      { id: 'sgs21', name: 'Samsung Galaxy S21', brand: 'Samsung', price: 2899, oldPrice: 3199, image:'https://i.postimg.cc/HW980811/s21.jpg' },
+      { id: 'redmi', name: 'Redmi Note 12', brand: 'Xiaomi', price: 1599, oldPrice: 1899, image: 'https://i.postimg.cc/XJwGzpZF/redmi.jpg' },
+
+      // 🚀 Nuevos accesorios
+      { id: 'case1', name: 'Estuche protector universal', brand: 'Accesorios', price: 199, oldPrice: 249, image: 'https://i.ibb.co/zhCzrmQ0/funca.jpg' },
+      { id: 'cable1', name: 'Cable USB-C original', brand: 'Accesorios', price: 99, oldPrice: 129, image: 'https://i.ibb.co/kgPJCR0g/cable.jpg' },
+      { id: 'audif1', name: 'Audífonos inalámbricos', brand: 'Accesorios', price: 399, oldPrice: 499, image: 'https://i.ibb.co/6RTcv3dZ/aufifonos.webp' },
+      { id: 'watch1', name: 'Smartwatch KMovils Fit', brand: 'Accesorios', price: 799, oldPrice: 899, image: 'https://i.ibb.co/d4Svmb5d/watch.jpg' }
+    ];
+
+
+    // Helpers
+    const $ = (q) => document.querySelector(q);
+    const $$ = (q) => document.querySelectorAll(q);
+    const formatQ = (n) => `Q${n.toFixed(2)}`;
+
+    // Render catálogo
+    const grid = document.getElementById('productGrid');
+    function renderProducts(list) {
+      grid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'group rounded-2xl border border-brand-200 overflow-hidden bg-white hover:shadow-soft transition-shadow';
+        card.innerHTML = `
+          <div class="relative">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-52 object-cover"/>
+            ${p.oldPrice ? `<span class='absolute top-3 left-3 text-xs px-2 py-1 rounded-full bg-black text-white'>Oferta</span>`: ''}
+          </div>
+          <div class="p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-xs text-brand-600">${p.brand}</p>
+              ${p.oldPrice ? `<span class='text-xs line-through text-brand-400'>${formatQ(p.oldPrice)}</span>`:''}
+            </div>
+            <h3 class="mt-1 font-medium">${p.name}</h3>
+            <p class="mt-1 text-black font-semibold">${formatQ(p.price)}</p>
+            <div class="mt-3 flex gap-2">
+              <button data-id="${p.id}" class="addBtn flex-1 px-4 py-2 rounded-2xl bg-black text-white">Agregar</button>
+              <button class="px-4 py-2 rounded-2xl border border-brand-300">Detalles</button>
+            </div>
+          </div>`;
+        grid.appendChild(card);
+      });
+      // Bind botones Agregar
+      $$('.addBtn').forEach(btn => btn.addEventListener('click', () => addToCart(btn.dataset.id)));
+    }
+
+    // Filtros
+    const search = document.getElementById('searchInput');
+    const brand = document.getElementById('brandFilter');
+    function applyFilters() {
+      const query = (search.value || '').toLowerCase();
+      const b = brand.value;
+      const filtered = PRODUCTS.filter(p => {
+        const matchText = p.name.toLowerCase().includes(query) || p.brand.toLowerCase().includes(query);
+        const matchBrand = !b || p.brand === b;
+        return matchText && matchBrand;
+      });
+      renderProducts(filtered);
+    }
+    search.addEventListener('input', applyFilters);
+    brand.addEventListener('change', applyFilters);
+
+    // Carrito
+    const CART_KEY = 'phonex-cart-v1';
+    const cartDrawer = document.getElementById('cartDrawer');
+    const cartItems = document.getElementById('cartItems');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const cartCount = document.getElementById('cartCount');
+
+    function getCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+    function setCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); updateCartUI(); }
+
+    function addToCart(id){
+      const prod = PRODUCTS.find(p => p.id === id);
+      if(!prod) return;
+      const c = getCart();
+      const idx = c.findIndex(i => i.id === id);
+      if(idx > -1) c[idx].qty += 1; else c.push({ id, qty: 1 });
+      setCart(c);
+      openCart();
+    }
+
+    function removeFromCart(id){
+      const c = getCart().filter(i => i.id !== id);
+      setCart(c);
+    }
+
+    function changeQty(id, delta){
+      const c = getCart();
+      const item = c.find(i => i.id === id);
+      if(!item) return;
+      item.qty += delta;
+      if(item.qty <= 0) return removeFromCart(id);
+      setCart(c);
+    }
+
+    function updateCartUI(){
+      const c = getCart();
+      cartItems.innerHTML = '';
+      let subtotal = 0;
+      c.forEach(i => {
+        const p = PRODUCTS.find(p => p.id === i.id);
+        if(!p) return;
+        const line = p.price * i.qty;
+        subtotal += line;
+        const row = document.createElement('div');
+        row.className = 'py-3 flex gap-3 items-center';
+        row.innerHTML = `
+          <img src="${p.image}" alt="${p.name}" class="w-16 h-16 object-cover rounded-xl border border-brand-200"/>
+          <div class="flex-1">
+            <p class="text-sm font-medium">${p.name}</p>
+            <p class="text-xs text-brand-600">${formatQ(p.price)} • Cant: ${i.qty}</p>
+            <div class="mt-2 flex items-center gap-2">
+              <button class="px-2 py-1 rounded-lg border" data-act="dec" data-id="${i.id}">-</button>
+              <button class="px-2 py-1 rounded-lg border" data-act="inc" data-id="${i.id}">+</button>
+              <button class="ml-2 px-2 py-1 rounded-lg border text-brand-600" data-act="rm" data-id="${i.id}">Quitar</button>
+            </div>
+          </div>
+          <div class="font-medium">${formatQ(line)}</div>`;
+        cartItems.appendChild(row);
+      });
+      cartSubtotal.textContent = formatQ(subtotal);
+      const count = c.reduce((n,i)=>n+i.qty,0);
+      cartCount.textContent = count;
+
+      // Delegación de eventos para botones dentro del carrito
+      cartItems.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          const id = b.getAttribute('data-id');
+          const act = b.getAttribute('data-act');
+          if(act==='inc') changeQty(id, +1);
+          if(act==='dec') changeQty(id, -1);
+          if(act==='rm') removeFromCart(id);
+        });
+      });
+    }
+
+    function openCart(){ cartDrawer.classList.remove('hidden'); document.documentElement.classList.add('drawer-open'); document.body.classList.add('drawer-open'); }
+    function closeCart(){ cartDrawer.classList.add('hidden'); document.documentElement.classList.remove('drawer-open'); document.body.classList.remove('drawer-open'); }
+
+    // Eventos UI básicos
+    document.getElementById('cartButton').addEventListener('click', openCart);
+    document.getElementById('closeCart').addEventListener('click', closeCart);
+    document.getElementById('backdrop').addEventListener('click', closeCart);
+
+    document.getElementById('openMenu').addEventListener('click', () => {
+      const m = document.getElementById('mobileMenu');
+      m.classList.toggle('hidden');
+    });
+
+    // Checkout (demo)
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      const c = getCart();
+      if(!c.length){ alert('Tu carrito está vacío'); return; }
+      alert('¡Gracias por tu compra! (Demo)');
+      setCart([]);
+      closeCart();
+    });
+
+    // Carrusel simple
+    const track = document.getElementById('carouselTrack');
+    const slides = track.children;
+    let index = 0;
+    function goTo(i){ index = (i + slides.length) % slides.length; track.style.transform = `translateX(-${index * 100}%)`; }
+    document.getElementById('prev').addEventListener('click', ()=>goTo(index-1));
+    document.getElementById('next').addEventListener('click', ()=>goTo(index+1));
+    setInterval(()=>goTo(index+1), 5000);
+
+    // Inicio
+    renderProducts(PRODUCTS);
+    updateCartUI();
+    applyFilters();
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
